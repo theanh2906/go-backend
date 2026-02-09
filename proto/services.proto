@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "github.com/theanh2906/go-backend/proto";
+
+// Greeter service
+service GreeterService {
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+  rpc SayHelloAgain (HelloRequest) returns (HelloReply) {}
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+  int64 timestamp = 2;
+}
+
+// Monitor service
+service MonitorService {
+  rpc GetSystemInfo (SystemInfoRequest) returns (SystemInfoReply) {}
+  rpc StreamMetrics (MetricsRequest) returns (stream MetricsReply) {}
+}
+
+message SystemInfoRequest {}
+
+message SystemInfoReply {
+  string os = 1;
+  string platform = 2;
+  string hostname = 3;
+  int32 cpu_cores = 4;
+  double cpu_usage = 5;
+  uint64 total_memory = 6;
+  uint64 used_memory = 7;
+  uint64 free_memory = 8;
+  double memory_usage = 9;
+  string public_ip = 10;
+  uint64 uptime = 11;
+}
+
+message MetricsRequest {
+  int32 interval_seconds = 1;
+}
+
+message MetricsReply {
+  int64 timestamp = 1;
+  double cpu_usage = 2;
+  double memory_usage = 3;
+  double disk_usage = 4;
+}

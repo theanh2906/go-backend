@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Go Backend Service
+  go-backend:
+    image: theanh2906/go-backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - GO_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017
+      - KAFKA_BROKERS=kafka:9092
+      - RABBITMQ_URL=amqp://admin:admin@rabbitmq:5672/
+    volumes:
+      - ./uploads:/root/uploads
+      - ./data:/root/data
+      - ./secrets:/root/secrets:ro
+    depends_on:
+      - mongodb
+      - kafka
+      - rabbitmq
+    restart: always
+    network_mode: host
+
+volumes:
+  mongodb-data:
